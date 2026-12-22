@@ -6,14 +6,16 @@ CREATE TABLE IF NOT EXISTS users (
   nickname VARCHAR(50) NOT NULL,
   age TINYINT UNSIGNED NOT NULL,
   city VARCHAR(100) NOT NULL,
-  PRIMARY KEY (id)
+  PRIMARY KEY (id),
+  INDEX idx_users_city (city)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS posts (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   title VARCHAR(255) NOT NULL,
   insertion_date DATE NOT NULL,
-  PRIMARY KEY (id)
+  PRIMARY KEY (id),
+  INDEX idx_posts_insertion_date (insertion_date)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Ogni interazione collega un utente a un post.
@@ -25,6 +27,7 @@ CREATE TABLE IF NOT EXISTS interactions (
   user_id INT UNSIGNED NOT NULL,
   post_id INT UNSIGNED NOT NULL,
   PRIMARY KEY (id),
+  INDEX idx_interactions_occurred_at (occurred_at),
   CONSTRAINT fk_interactions_user
     FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
   CONSTRAINT fk_interactions_post

@@ -1,3 +1,5 @@
+const HttpError = require('../httpError');
+
 const DATABASE_UNAVAILABLE_CODES = [
   'ECONNREFUSED',
   'ECONNRESET',
@@ -25,6 +27,10 @@ function errorHandler(err, req, res, next) {
     return next(err);
   }
 
+  if (err instanceof HttpError) {
+    return sendError(res, err.status, err.message);
+  }
+
   if (err.type === 'entity.parse.failed') {
     return sendError(res, 400, 'Il corpo della richiesta non è un JSON valido');
   }
@@ -32,6 +38,11 @@ function errorHandler(err, req, res, next) {
   // Altri errori causati dal client, per esempio un body troppo grande.
   if (err.status >= 400 && err.status < 500) {
     return sendError(res, err.status, 'Richiesta non valida');
+  }
+
+  // Le chiavi esterne segnalano un userId o un postId che non esiste.
+  if (err.code === 'ER_NO_REFERENCED_ROW_2') {
+    return sendError(res, 400, 'userId o postId non corrisponde a un elemento esistente');
   }
 
   // I dettagli restano nei log e non vengono inviati al client.

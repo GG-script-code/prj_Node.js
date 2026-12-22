@@ -8,6 +8,7 @@ node_modules/
 
 # Materiale didattico e presentazione
 docs/
+presentazione/
 *.pdf
 *.docx
 *.pptx
