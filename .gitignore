@@ -7,16 +7,12 @@ node_modules/
 !.env.example
 
 # Materiale didattico e presentazione
-docs/
 presentazione/
 *.pdf
 *.docx
 *.pptx
 progetto_Node.js.txt
 Node_js.txt
-
-# Documentazione interna
-*-documentation/
 
 # File locali
 *.log
