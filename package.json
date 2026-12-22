@@ -1,6 +1,6 @@
 {
   "name": "prj-node-js",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "API JSON RESTful per gestire post, utenti e interazioni di Tongue",
   "main": "src/server.js",
   "private": true,

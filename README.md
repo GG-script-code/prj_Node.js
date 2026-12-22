@@ -54,9 +54,9 @@ Durante lo sviluppo, `npm run dev` riavvia il server a ogni modifica.
 
 Il file `.env` è escluso da Git.
 
-## Database
+## Database e migrazioni
 
-La struttura è definita in `migrations.sql`:
+`migrations.sql` crea tabelle, relazioni e indici:
 
 ```
 users 1 ── N interactions N ── 1 posts
