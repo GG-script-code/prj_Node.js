@@ -15,6 +15,9 @@ presentazione/
 progetto_Node.js.txt
 Node_js.txt
 
+# Documentazione interna
+*-documentation/
+
 # File locali
 *.log
 coverage/
