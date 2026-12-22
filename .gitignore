@@ -1,0 +1,23 @@
+# Dipendenze
+node_modules/
+
+# Credenziali e configurazione locale
+.env
+.env.*
+!.env.example
+
+# Materiale didattico e presentazione
+docs/
+*.pdf
+*.docx
+*.pptx
+progetto_Node.js.txt
+Node_js.txt
+
+# File locali
+*.log
+coverage/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,40 @@
+name: prj-node-js
+
+services:
+  # Database di sviluppo: i dati restano nel volume mysql_data.
+  db:
+    image: mysql:8.4
+    ports:
+      - "127.0.0.1:${DB_PORT}:3306"
+    environment: &mysql_environment
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?}
+      MYSQL_DATABASE: ${DB_NAME:?}
+      MYSQL_USER: ${DB_USER:?}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # Eseguito da MySQL solo al primo avvio, quando il volume è vuoto.
+      - ./migrations.sql:/docker-entrypoint-initdb.d/migrations.sql:ro
+    healthcheck: &mysql_healthcheck
+      # La connessione TCP evita di considerare pronto il server temporaneo
+      # usato da MySQL durante l'inizializzazione.
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u $$MYSQL_USER $$MYSQL_DATABASE -e 'SELECT 1'"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  # Database di prova: vive in memoria e riparte sempre da zero.
+  db-test:
+    image: mysql:8.4
+    profiles: ["test"]
+    ports:
+      - "127.0.0.1:${DB_TEST_PORT:-3307}:3306"
+    environment: *mysql_environment
+    tmpfs:
+      - /var/lib/mysql
+    volumes:
+      - ./migrations.sql:/docker-entrypoint-initdb.d/migrations.sql:ro
+    healthcheck: *mysql_healthcheck
+
+volumes:
+  mysql_data:
