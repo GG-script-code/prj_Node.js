@@ -16,7 +16,7 @@
     "db:test:start": "docker compose up -d --wait db-test",
     "db:test:stop": "docker compose rm -s -f db-test",
     "test": "node --env-file=.env.example --test \"tests/unit/*.test.js\"",
-    "test:integration": "node --env-file=.env --test \"tests/integration/*.test.js\""
+    "test:integration": "node --env-file=.env --test --test-concurrency=1 \"tests/integration/*.test.js\""
   },
   "dependencies": {
     "express": "^5.3.0",

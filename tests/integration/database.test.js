@@ -1,6 +1,4 @@
-// Usa sempre il database di prova, mai quello di sviluppo.
-process.env.DB_HOST = '127.0.0.1';
-process.env.DB_PORT = process.env.DB_TEST_PORT || '3307';
+require('./useTestDatabase');
 
 const { test, before, after, beforeEach } = require('node:test');
 const assert = require('node:assert/strict');
